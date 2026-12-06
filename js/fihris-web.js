@@ -119,7 +119,7 @@
         fx.quarters(d.n).filter((r) => r.q > 1).forEach((r) => ul.append(row(r.n, fx.quarterName(r), fx.opening(r, words), r.page, w.rub.n === r.n, () => choose(r.page, r.ayah, { kind: "rub", n: r.n }), pie(r.q))));
         li.append(ul); return li;
       });
-      return fx.data.rub.map((r) => row(r.n, `${fx.quarterName(r)} ${ar(r.hizb)} · الجزء ${ar(r.juz)}`, fx.opening(r, words), r.page, w.rub.n === r.n, () => choose(r.page, r.ayah, { kind: "rub", n: r.n }), pie(r.q)));
+      return fx.data.rub.map((r) => row(r.n, `${r.q === 1 ? "الحزب" : fx.quarterName(r)} ${ar(r.hizb)} · الجزء ${ar(r.juz)}`, fx.opening(r, words), r.page, w.rub.n === r.n, () => choose(r.page, r.ayah, { kind: "rub", n: r.n }), pie(r.q)));
     }
     function paint() {
       bar.hidden = !!q.trim();
