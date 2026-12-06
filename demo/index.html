@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فهرس المصحف — صفحة تجربة</title>
+<style>
+  html,body{margin:0;height:100%;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#eef0ec;color:#1f2a24}
+  main{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:14px;height:100%;padding:14px;box-sizing:border-box}
+  #index{border:1px solid #dfe3df;border-radius:14px;overflow:hidden;min-height:0;background:#fff}
+  #stand{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}
+  #info{background:#fff;border:1px solid #dfe3df;border-radius:12px;padding:8px 14px;text-align:center;width:100%;max-width:520px;box-sizing:border-box}
+  #info b{display:block;font-size:18px}#info small{color:#66706a}
+  #log{font-size:13px;color:#66706a;margin:0}
+  #page{flex:1;min-height:0;max-width:100%;background:#fffdf6;border:1px solid #dfe3df;border-radius:8px}
+  @media (max-width:760px){main{grid-template-columns:1fr;grid-template-rows:55% 45%}#page{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="index" aria-label="الفهرس"></section>
+  <section id="stand" aria-label="الصفحة المختارة">
+    <div id="info" role="status"><b></b><small></small></div>
+    <p id="log"></p>
+    <img id="page" alt="">
+  </section>
+</main>
+<script src="../js/fihris.js"></script>
+<script src="../js/fihris-web.js"></script>
+<script>
+// The host: the index tells it where the reader chose to go, and it shows that page (here, the page image of the Mubeen app).
+const show = (fx, page, item) => {
+  const w = fx.where(page);
+  document.querySelector("#info b").textContent = w.title;
+  document.querySelector("#info small").textContent = w.line;
+  document.getElementById("log").textContent = item ? `onGo(${page}, ${JSON.stringify(item.ayah || null)}, {kind: "${item.kind}", n: ${item.n}})` : "";
+  const img = document.getElementById("page");
+  img.src = `https://ashamsitqan.github.io/iqra-quran-app/pages/${String(page).padStart(3, "0")}.svg`; img.alt = w.title;
+  history.replaceState(null, "", "#" + page);
+};
+fetch("../data/mushaf-hafs-madani-604.json").then((r) => r.json()).then((data) => {
+  const start = +location.hash.slice(1) || 1;
+  const ix = FihrisWeb.mount(document.getElementById("index"), {
+    data, page: start, pager: true, theme: "auto",
+    onGo: (page, ayah, item) => show(ix.fihris, page, { ...item, ayah }),
+  });
+  show(ix.fihris, ix.page);
+});
+</script>
+</body>
+</html>
