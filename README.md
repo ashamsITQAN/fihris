@@ -20,7 +20,7 @@
 
 والموضع الذي فيه القارئ يُعلَّم في كل تبويب بعبارة «أنت هنا» وبإطار، لا باللون وحده.
 
-المطلع أول كلمات الآية التي يبدأ بها الجزء أو الحزب أو الربع. وإن كانت الآية كلمة أو كلمتين («حم»، «الم») أُلحقت بها الآية التي بعدها، لأن «حم» وحدها لا تعرّف الموضع.
+المطلع أول كلمات الآية التي يبدأ بها الجزء أو الحزب أو الربع. وإن كانت الآية كلمة أو كلمتين («حم»، «الم») أُلحقت بها الآية التي بعدها، لأن «حم» وحدها لا تعرّف الموضع. وعلامة الوقف (ۚ ۖ ۛ) تُكتب على الكلمة التي قبلها، فلا تُعدّ كلمة.
 
 ## ما هو وما ليس هو
 
@@ -33,6 +33,44 @@
 | `js/fihris.js` | **المنطق فقط**، بلا واجهة: أين تقع صفحة، وأرباع حزب، ومطلع موضع، وما يقصده نص مكتوب. يعمل في المتصفح وفي Node وفي أي إطار. |
 | `js/fihris-web.js` | **الواجهة الجاهزة للويب**: لوحة الفهرس كاملة بتبويباتها وبحثها وخانة الصفحة. |
 | `data/mushaf-hafs-madani-604.json` | **البيانات**: مصحف المدينة النبوية برواية حفص، ٦٠٤ صفحات. ملف JSON واحد (نحو ١٢٠ ك.ب) يصلح لأي لغة برمجة. |
+
+## الأنظمة وأطر العمل
+
+المنطق مكتوب بست لغات، وكلها تجتاز ملف الاختبارات نفسه (`tests/vectors.txt`، ٢٨٧٤ فحصًا) في كل رفع إلى المستودع، فتعطي
+كل نسخة الجواب نفسه حرفًا بحرف:
+
+| المجلد | اللغة | يصلح لـ |
+| --- | --- | --- |
+| `js/` | JavaScript | الويب، React، Vue، Angular، Svelte، React Native، Ionic وCapacitor، Electron، Node |
+| `dart/` | Dart | Flutter لكل المنصات |
+| `kotlin/` | Kotlin | أندرويد (Compose والواجهات التقليدية)، Kotlin Multiplatform، أي JVM |
+| `swift/` | Swift | iOS وiPadOS وmacOS وwatchOS (SwiftUI وUIKit) |
+| `csharp/` | C#‎ (netstandard2.0) | ‎.NET MAUI، Xamarin، Unity، Avalonia، WPF |
+| `python/` | Python | الخوادم والسكربتات وتجهيز البيانات |
+
+لا تعتمد أي نسخة على مكتبة خارجية: نسختا Kotlin وC#‎ تقرآن ملف البيانات بقارئ JSON صغير في داخلهما. والواجهة الجاهزة
+للويب وحده، لأن لكل نظام طريقته في رسم الواجهات، فيبني كل تطبيق واجهته فوق المنطق.
+
+```kotlin
+val fx = Fihris.fromJson(assets.open("mushaf-hafs-madani-604.json").bufferedReader().readText())
+fx.places("جزء ٣").first().page        // 42
+```
+```swift
+let fx = try Fihris(json: data)
+fx.where(43)?.juz                       // 3
+```
+```dart
+final fx = Fihris.fromJson(text);
+fx.pageOf('2:255');                     // 42
+```
+```csharp
+var fx = Fihris.FihrisIndex.FromJson(File.ReadAllText("mushaf-hafs-madani-604.json"));
+fx.PageOf("2:255");                     // 42
+```
+```python
+fx = fihris.create(json.load(open("data/mushaf-hafs-madani-604.json", encoding="utf8")))
+fx.places("بقرة")[0]["page"]            # 2
+```
 
 ## الاستعمال في الويب
 
@@ -84,7 +122,6 @@ fx.pageOf("2:255");    // 42
 fx.pageFrom("٦٠٤");    // 604 (أو 0 إن لم تكن صفحة في المصحف)
 ```
 
-ولتطبيقات أندرويد وiOS وFlutter وغيرها: ملف البيانات وحده يكفي لبناء الفهرس نفسه، و`js/fihris.js` مرجع قصير لكل دالة.
 
 ## صيغة ملف البيانات
 
@@ -101,8 +138,15 @@ pages:  [{page, surahs, first, last, juz, hizb, q}]                    ٦٠٤
 
 ## الاختبارات
 
+`tests/vectors.txt` يكتبه `tests/gen.js` و`tests/gen.py` معًا، ويجب أن يتطابقا، ثم تُشغَّل عليه النسخ الست. كل سطر فحص واحد:
+اسمه، ثم المدخلات، ثم الجواب المنتظر، مفصولة بعلامة الجدولة. والحالات المختبرة في `tests/cases.json`.
+
 ```
-node tests/fihris.test.js
+node tests/fihris.test.js            python python/test_fihris.py
+cd kotlin && kotlinc Fihris.kt FihrisTest.kt -include-runtime -d t.jar && java -jar t.jar ..
+cd swift && swift run FihrisVectors ..
+cd csharp && dotnet run --project Fihris.Tests -- ..
+cd dart && dart run test/vectors_test.dart ..
 ```
 
 ## الرخصة
