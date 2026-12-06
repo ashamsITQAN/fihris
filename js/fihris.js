@@ -71,6 +71,7 @@
       }
       const name = q.replace(/^(سوره|السوره)\s+/, ""), bare = (t) => fold(t).replace(/^ال/, "");
       if (name.length >= 2) data.surahs.filter((s) => fold(s.name).includes(name) || bare(s.name).includes(name.replace(/^ال/, ""))).slice(0, 8).forEach(sur);
+      else if (name) data.surahs.filter((s) => fold(s.name) === name).forEach(sur);   // «ص»، «ق»، «ن»: a surah of one letter, by its whole name
       return out;
     }
     /** The page an ayah is on ("2:255" → 42). */

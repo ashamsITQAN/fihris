@@ -1,10 +1,41 @@
-name: Tests
-on: [push, pull_request]
+name: Fihris — every implementation against the shared vectors
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  test:
+  vectors:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: node tests/fihris.test.js
+      - name: The vectors file is the one both reference implementations write
+        run: |
+          cp tests/vectors.txt /tmp/vectors.before
+          node tests/gen.js
+          diff /tmp/vectors.before tests/vectors.txt
+          python3 tests/gen.py
+          diff /tmp/vectors.before tests/vectors.txt
+      - name: JavaScript
+        run: node tests/fihris.test.js
+      - name: Python
+        run: python3 python/test_fihris.py
+      - name: Kotlin
+        working-directory: kotlin
+        run: |
+          kotlinc Fihris.kt FihrisTest.kt -include-runtime -d /tmp/fihris-test.jar
+          java -jar /tmp/fihris-test.jar ..
+      - name: Swift
+        working-directory: swift
+        run: swift run FihrisVectors ..
+      - name: C#
+        working-directory: csharp
+        run: dotnet run --project Fihris.Tests -- ..
+      - uses: dart-lang/setup-dart@v1
+      - name: Dart
+        working-directory: dart
+        run: dart run test/vectors_test.dart ..

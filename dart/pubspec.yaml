@@ -1,0 +1,5 @@
+name: fihris
+description: "فهرس المصحف — the logic of a mushaf index: surahs, ajza', ahzab and quarters with their openings, pages, and finding a place by name or number."
+version: 1.0.0
+environment:
+  sdk: ">=2.17.0 <4.0.0"

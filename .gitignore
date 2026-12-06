@@ -1,1 +1,6 @@
 __pycache__/
+.build/
+bin/
+obj/
+.dart_tool/
+*.jar
