@@ -137,7 +137,7 @@ public final class Fihris {
         let s = key(d.ayah).0, ends = d.opening.unicodeScalars.reversed().starts(with: " …".unicodeScalars.reversed())
         var text = scalars(d.opening)
         if ends { text.removeLast(2) }
-        let w = str(text).split(separator: " ", omittingEmptySubsequences: true).map(String.init)
+        let w = text.split(separator: " ", omittingEmptySubsequences: true).map { str(Array($0)) }   // by scalars, never by grapheme
         if w.isEmpty { return surahName(s) }
         let more = w.count > n || ends ? "…" : ""
         return "\(surahName(s)) ﴿\(w.prefix(n).joined(separator: " "))\(more)﴾"

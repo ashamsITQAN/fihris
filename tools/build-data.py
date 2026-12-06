@@ -11,7 +11,9 @@ def load(arg, name):
     return json.load(urllib.request.urlopen(SITE + name, timeout=120))
 args = sys.argv[1:] + [None, None]
 meta, search = load(args[0], "meta.json"), load(args[1], "search.json")
-words = {f"{s}:{a}": w for s, a, _, w in search}
+# A pause mark (ۚ ۖ ۛ …) comes in the source after a space, as a word of its own; it is set on the word it follows, so that
+# "the first five words" are five words in every language, and the mark sits over its word.
+words = {f"{s}:{a}": [x.replace(" ", "") for x in w] for s, a, _, w in search}
 OPEN = 8   # words kept per opening; an app shows as many as it likes
 order = [f"{x[0]}:{x[1]}" for x in search]
 def op(key):   # an ayah of a word or two («حم», «الم») is too short to know a division by: the next ayah follows it
