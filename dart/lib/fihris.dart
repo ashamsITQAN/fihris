@@ -10,7 +10,7 @@ import 'dart:convert';
 
 const String fihrisVersion = '1.0.0';
 const _ar = '٠١٢٣٤٥٦٧٨٩', _fa = '۰۱۲۳۴۵۶۷۸۹';
-final _marks = RegExp('[ؐ-ًؚ-ٰٟۖ-ۭـ]');
+final _marks = RegExp('[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]');
 final _num = RegExp(r'^(سوره|السوره|جز|الجز|جزء|الجزء|حزب|الحزب|ربع|الربع|صفحه|الصفحه|ص)?\s*([0-9]{1,3})$');
 const _quarter = ['', 'مطلع الحزب', 'ربع الحزب', 'نصف الحزب', 'ثلاثة أرباع الحزب'];
 

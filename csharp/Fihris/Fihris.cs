@@ -26,7 +26,7 @@ namespace Fihris
     public static class FihrisText
     {
         const string AR = "٠١٢٣٤٥٦٧٨٩", FA = "۰۱۲۳۴۵۶۷۸۹";
-        static readonly Regex Marks = new Regex("[ؐ-ًؚ-ٰٟۖ-ۭـ]");
+        static readonly Regex Marks = new Regex("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]");
 
         /// <summary>Arabic-Indic digits for display: Ar(12) → "١٢"</summary>
         public static string Ar(object v)
@@ -52,8 +52,8 @@ namespace Fihris
         /// <summary>"٧ آيات"، "١١ آية": the count with the word as Arabic counts it (3–10 take the plural).</summary>
         public static string Ayat(int n) { var m = n % 100; return Ar(n) + " " + (m >= 3 && m <= 10 ? "آيات" : "آية"); }
 
-        internal static bool IsSpace(char c) => c == ' ' || (c >= '\t' && c <= '\r') || c == ' ' || c == ' ' || (c >= ' ' && c <= ' ')
-            || c == ' ' || c == ' ' || c == ' ' || c == ' ' || c == '　' || c == '﻿';
+        internal static bool IsSpace(char c) => c == ' ' || (c >= '\t' && c <= '\r') || c == '\u00A0' || c == '\u1680' || (c >= '\u2000' && c <= '\u200A')
+            || c == '\u2028' || c == '\u2029' || c == '\u202F' || c == '\u205F' || c == '\u3000' || c == '\uFEFF';
         internal static string TrimJs(string s) { int a = 0, b = s.Length; while (a < b && IsSpace(s[a])) a++; while (b > a && IsSpace(s[b - 1])) b--; return s.Substring(a, b - a); }
     }
 

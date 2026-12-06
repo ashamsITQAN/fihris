@@ -10,7 +10,7 @@ package fihris
 const val FIHRIS_VERSION = "1.0.0"
 private const val AR = "٠١٢٣٤٥٦٧٨٩"
 private const val FA = "۰۱۲۳۴۵۶۷۸۹"
-private val MARKS = Regex("[ؐ-ًؚ-ٰٟۖ-ۭـ]")
+private val MARKS = Regex("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
 private val NUM = Regex("^(سوره|السوره|جز|الجز|جزء|الجزء|حزب|الحزب|ربع|الربع|صفحه|الصفحه|ص)?\\s*([0-9]{1,3})$")
 private val QUARTER = listOf("", "مطلع الحزب", "ربع الحزب", "نصف الحزب", "ثلاثة أرباع الحزب")
 

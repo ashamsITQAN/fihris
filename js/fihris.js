@@ -11,7 +11,7 @@
   const ar = (v) => String(v).replace(/\d/g, (d) => AR[d]);
   /** Western digits from any digits the reader typed: toLatin("٤٢") → "42" */
   const toLatin = (s) => String(s).replace(/[٠-٩]/g, (d) => AR.indexOf(d)).replace(/[۰-۹]/g, (d) => FA.indexOf(d));
-  const MARKS = /[ؐ-ًؚ-ٰٟۖ-ۭـ]/g;
+  const MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
   /** What readers commonly type differently: diacritics, hamza seats, alif forms, ta marbuta, alif maqsura. */
   const fold = (s) => String(s).replace(MARKS, "").replace(/[أإآٱ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ء/g, "").replace(/ى/g, "ي").replace(/ة/g, "ه").trim();
   /** "٧ آيات"، "١١٠ آية": the count with the word as Arabic counts it (3–10 take the plural) */
