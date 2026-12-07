@@ -5,7 +5,7 @@ quran-ws/quran-svg-elements (KFGQPC Hafs, the Madani mushaf of 604 pages).
 
 Every division (juz, hizb, quarter) carries the first words of the ayah it opens with: «مطلع» the reader knows it by."""
 import json, sys, urllib.request
-SITE = "https://ashamsitqan.github.io/iqra-quran-app/data/"
+SITE = "https://ashamsitqan.github.io/mobin.app/data/"
 def load(arg, name):
     if arg: return json.load(open(arg, encoding="utf8"))
     return json.load(urllib.request.urlopen(SITE + name, timeout=120))

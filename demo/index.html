@@ -35,7 +35,7 @@ const show = (fx, page, item) => {
   document.querySelector("#info small").textContent = w.line;
   document.getElementById("log").textContent = item ? `onGo(${page}, ${JSON.stringify(item.ayah || null)}, {kind: "${item.kind}", n: ${item.n}})` : "";
   const img = document.getElementById("page");
-  img.src = `https://ashamsitqan.github.io/iqra-quran-app/pages/${String(page).padStart(3, "0")}.svg`; img.alt = w.title;
+  img.src = `https://ashamsitqan.github.io/mobin.app/pages/${String(page).padStart(3, "0")}.svg`; img.alt = w.title;
   history.replaceState(null, "", "#" + page);
 };
 fetch("../data/mushaf-hafs-madani-604.json").then((r) => r.json()).then((data) => {
