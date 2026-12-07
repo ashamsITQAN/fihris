@@ -183,7 +183,7 @@ public final class Fihris {
         func bare(_ t: String) -> String { dropPrefix(fold(t), "ال") }
         if name.utf16.count >= 2 {
             let nb = dropPrefix(name, "ال")
-            for s in surahs.filter({ contains(fold($0.name), name) || contains(bare($0.name), nb) }).prefix(8) { sur(s) }
+            for s in surahs.filter({ contains(fold($0.name), name) || (nb.unicodeScalars.count >= 2 && contains(bare($0.name), nb)) }).prefix(8) { sur(s) }
         } else if !name.isEmpty {
             for s in surahs where same(fold(s.name), name) { sur(s) }   // «ص»، «ق»: a surah of one letter, by its whole name
         }

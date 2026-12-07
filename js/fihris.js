@@ -70,7 +70,7 @@
         return out;
       }
       const name = q.replace(/^(سوره|السوره)\s+/, ""), bare = (t) => fold(t).replace(/^ال/, "");
-      if (name.length >= 2) data.surahs.filter((s) => fold(s.name).includes(name) || bare(s.name).includes(name.replace(/^ال/, ""))).slice(0, 8).forEach(sur);
+      if (name.length >= 2) data.surahs.filter((s) => fold(s.name).includes(name) || (name.replace(/^ال/, "").length >= 2 && bare(s.name).includes(name.replace(/^ال/, "")))).slice(0, 8).forEach(sur);
       else if (name) data.surahs.filter((s) => fold(s.name) === name).forEach(sur);   // «ص»، «ق»، «ن»: a surah of one letter, by its whole name
       // a quarter (and so a hizb or juz) by its opening words, as huffaz know them: «سيقول السفهاء». From the start of the opening; spaces and alifs aside («يا أيها» is «ياأيها» in the text).
       const key = (t) => t.replace(/[ \t\n\r\u00A0ا]/g, ""), qk = key(q);

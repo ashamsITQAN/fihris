@@ -169,7 +169,7 @@ class Fihris {
     String bare(String t) => fold(t).replaceFirst(RegExp('^ال'), '');
     if (name.length >= 2) {
       final nb = name.replaceFirst(RegExp('^ال'), '');
-      surahs.where((s) => fold(s.name).contains(name) || bare(s.name).contains(nb)).take(8).forEach(sur);
+      surahs.where((s) => fold(s.name).contains(name) || (nb.length >= 2 && bare(s.name).contains(nb))).take(8).forEach(sur);
     } else if (name.isNotEmpty) {
       surahs.where((s) => fold(s.name) == name).forEach(sur); // «ص»، «ق»: a surah of one letter, by its whole name
     }

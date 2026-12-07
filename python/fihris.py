@@ -125,7 +125,7 @@ class Fihris:
         name = re.sub(r"^(سوره|السوره)\s+", "", q)
         bare = lambda t: re.sub("^ال", "", fold(t))
         if len(name) >= 2:
-            hits = [s for s in self.data["surahs"] if name in fold(s["name"]) or re.sub("^ال", "", name) in bare(s["name"])]
+            hits = [s for s in self.data["surahs"] if name in fold(s["name"]) or (len(re.sub("^ال", "", name)) >= 2 and re.sub("^ال", "", name) in bare(s["name"]))]
             for s in hits[:8]: sur(s)
         elif name:   # «ص»، «ق»، «ن»: a surah of one letter, by its whole name
             for s in self.data["surahs"]:

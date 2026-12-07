@@ -125,7 +125,7 @@ class Fihris(val surahs: List<Surah>, val juzList: List<Division>, val hizbList:
         fun bare(t: String) = fold(t).removePrefix("ال")
         if (name.length >= 2) {
             val nb = name.removePrefix("ال")
-            surahs.filter { fold(it.name).contains(name) || bare(it.name).contains(nb) }.take(8).forEach { sur(it) }
+            surahs.filter { fold(it.name).contains(name) || (nb.length >= 2 && bare(it.name).contains(nb)) }.take(8).forEach { sur(it) }
         } else if (name.isNotEmpty()) surahs.filter { fold(it.name) == name }.forEach { sur(it) }   // «ص»، «ق»: a surah of one letter
         // a quarter (and so a hizb or juz) by its opening words, as huffaz know them: «سيقول السفهاء». From the start of the opening; spaces and alifs aside («يا أيها» is «ياأيها» in the text).
         fun key(t: String) = t.filterNot { it in " \t\n\r\u00A0ا" }

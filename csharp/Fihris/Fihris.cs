@@ -161,7 +161,7 @@ namespace Fihris
             if (name.Length >= 2)
             {
                 var nb = DropAl(name);
-                foreach (var s in Surahs.Where(s => FihrisText.Fold(s.Name).IndexOf(name, StringComparison.Ordinal) >= 0 || DropAl(FihrisText.Fold(s.Name)).IndexOf(nb, StringComparison.Ordinal) >= 0).Take(8)) Sur(s);
+                foreach (var s in Surahs.Where(s => FihrisText.Fold(s.Name).IndexOf(name, StringComparison.Ordinal) >= 0 || (nb.Length >= 2 && DropAl(FihrisText.Fold(s.Name)).IndexOf(nb, StringComparison.Ordinal) >= 0)).Take(8)) Sur(s);
             }
             else if (name.Length > 0) foreach (var s in Surahs.Where(s => FihrisText.Fold(s.Name) == name)) Sur(s);   // «ص»، «ق»: a surah of one letter
             // a quarter (and so a hizb or juz) by its opening words, as huffaz know them: «سيقول السفهاء». From the start of the opening; spaces and alifs aside («يا أيها» is «ياأيها» in the text).
