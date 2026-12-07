@@ -173,6 +173,13 @@ class Fihris {
     } else if (name.isNotEmpty) {
       surahs.where((s) => fold(s.name) == name).forEach(sur); // «ص»، «ق»: a surah of one letter, by its whole name
     }
+    // a quarter (and so a hizb or juz) by its opening words, as huffaz know them: «سيقول السفهاء». From the start of the opening; spaces and alifs aside («يا أيها» is «ياأيها» in the text).
+    String key(String t) => t.replaceAll(RegExp('[ \t\n\r\u00A0ا]'), '');
+    final qk = key(q);
+    if (qk.length >= 3) {
+      rubList.where((r) => key(fold(r.opening.replaceAll(RegExp(r' …$'), ''))).startsWith(qk)).take(8).forEach((r) => out.add(Place('rub', r.n,
+          '${r.q == 1 ? 'الحزب' : quarterName(r)} ${ar(r.hizb)} · الجزء ${ar(r.juz)}', '${opening(r)} · الصفحة ${ar(r.page)}', r.page, r.ayah)));
+    }
     return out;
   }
 

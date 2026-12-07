@@ -52,7 +52,7 @@
 
     /** What a typed text points to: a page, surah, juz, hizb or quarter by number, or a surah by name.
         "٤٢" → the page, then the surah, the hizb (the juz when ≤30); "جزء ٣" or "حزب 5" or "ص 100" or "ربع 17" → that one;
-        "البقره" or "بقرة" → the surah. Each result: {kind, n, title, sub, page, ayah}. */
+        "البقره" or "بقرة" → the surah; "سيقول السفهاء" → the quarter it opens (from the start of its opening, three letters at least, spaces and alifs aside). Each result: {kind, n, title, sub, page, ayah}. */
     function places(text) {
       const q = fold(toLatin(text)), out = [];
       const m = /^(سوره|السوره|جز|الجز|جزء|الجزء|حزب|الحزب|ربع|الربع|صفحه|الصفحه|ص)?\s*(\d{1,3})$/.exec(q);
@@ -72,6 +72,10 @@
       const name = q.replace(/^(سوره|السوره)\s+/, ""), bare = (t) => fold(t).replace(/^ال/, "");
       if (name.length >= 2) data.surahs.filter((s) => fold(s.name).includes(name) || bare(s.name).includes(name.replace(/^ال/, ""))).slice(0, 8).forEach(sur);
       else if (name) data.surahs.filter((s) => fold(s.name) === name).forEach(sur);   // «ص»، «ق»، «ن»: a surah of one letter, by its whole name
+      // a quarter (and so a hizb or juz) by its opening words, as huffaz know them: «سيقول السفهاء». From the start of the opening; spaces and alifs aside («يا أيها» is «ياأيها» in the text).
+      const key = (t) => t.replace(/[ \t\n\r\u00A0ا]/g, ""), qk = key(q);
+      if (qk.length >= 3) data.rub.filter((r) => key(fold((r.opening || "").replace(/ …$/, ""))).startsWith(qk)).slice(0, 8)
+        .forEach((r) => out.push({ kind: "rub", n: r.n, title: `${r.q === 1 ? "الحزب" : quarterName(r)} ${ar(r.hizb)} · الجزء ${ar(r.juz)}`, sub: `${opening(r)} · الصفحة ${ar(r.page)}`, page: r.page, ayah: r.ayah }));
       return out;
     }
     /** The page an ayah is on ("2:255" → 42). */

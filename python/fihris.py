@@ -130,6 +130,14 @@ class Fihris:
         elif name:   # «ص»، «ق»، «ن»: a surah of one letter, by its whole name
             for s in self.data["surahs"]:
                 if fold(s["name"]) == name: sur(s)
+        # a quarter (and so a hizb or juz) by its opening words, as huffaz know them: «سيقول السفهاء». From the start of the opening; spaces and alifs aside («يا أيها» is «ياأيها» in the text).
+        key = lambda t: re.sub("[ \t\n\r\u00a0ا]", "", t)
+        qk = key(q)
+        if len(qk) >= 3:
+            hits = [r for r in self.data["rub"] if key(fold(re.sub(r" …$", "", r.get("opening") or ""))).startswith(qk)]
+            for r in hits[:8]:
+                out.append({"kind": "rub", "n": r["n"], "title": f"{'الحزب' if r['q'] == 1 else self.quarter_name(r)} {ar(r['hizb'])} · الجزء {ar(r['juz'])}",
+                            "sub": f"{self.opening(r)} · الصفحة {ar(r['page'])}", "page": r["page"], "ayah": r["ayah"]})
         return out
 
     def page_of(self, key):

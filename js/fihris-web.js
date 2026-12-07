@@ -102,7 +102,7 @@
       const w = fx.where(page);
       if (q.trim()) {
         const found = fx.places(q);
-        if (!found.length) return [el("li", "fh-empty", "لا يوافق هذا شيئًا في الفهرس. اكتب اسم سورة، أو رقمًا، أو «جزء ٣»، «حزب ٥»، «ربع ١٧»، «ص ١٠٠».")];
+        if (!found.length) return [el("li", "fh-empty", "لا يوافق هذا شيئًا في الفهرس. اكتب اسم سورة، أو رقمًا، أو «جزء ٣»، «حزب ٥»، «ربع ١٧»، «ص ١٠٠»، أو أول كلمات ربع مثل «سيقول السفهاء».")];
         return found.map((x) => row(x.n, x.title, x.sub, x.page, false, () => { search.value = ""; q = ""; choose(x.page, x.ayah, x); }));
       }
       if (tab === "surah") return fx.surahsByJuz().map(({ juz, surahs, continues }) => {

@@ -187,6 +187,18 @@ public final class Fihris {
         } else if !name.isEmpty {
             for s in surahs where same(fold(s.name), name) { sur(s) }   // «ص»، «ق»: a surah of one letter, by its whole name
         }
+        // a quarter (and so a hizb or juz) by its opening words, as huffaz know them: «سيقول السفهاء». From the start of the opening; spaces and alifs aside («يا أيها» is «ياأيها» in the text).
+        let skip: Set<UInt32> = [0x20, 0x9, 0xA, 0xD, 0xA0, 0x627]
+        func key(_ t: String) -> [Unicode.Scalar] { scalars(t).filter { !skip.contains($0.value) } }
+        let qk = key(q)
+        if qk.count >= 3 {
+            for r in rubList.filter({ r in
+                var op = scalars(r.opening); if hasPrefix(Array(op.suffix(2)), " …") { op.removeLast(2) }
+                let k = key(fold(str(op))); return k.count >= qk.count && Array(k[0..<qk.count]) == qk
+            }).prefix(8) {
+                out.append(Place(kind: "rub", n: r.n, title: "\(r.q == 1 ? "الحزب" : quarterName(r)) \(ar(r.hizb)) · الجزء \(ar(r.juz))", sub: "\(opening(r)) · الصفحة \(ar(r.page))", page: r.page, ayah: r.ayah))
+            }
+        }
         return out
     }
 

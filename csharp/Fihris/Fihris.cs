@@ -164,7 +164,19 @@ namespace Fihris
                 foreach (var s in Surahs.Where(s => FihrisText.Fold(s.Name).IndexOf(name, StringComparison.Ordinal) >= 0 || DropAl(FihrisText.Fold(s.Name)).IndexOf(nb, StringComparison.Ordinal) >= 0).Take(8)) Sur(s);
             }
             else if (name.Length > 0) foreach (var s in Surahs.Where(s => FihrisText.Fold(s.Name) == name)) Sur(s);   // «ص»، «ق»: a surah of one letter
+            // a quarter (and so a hizb or juz) by its opening words, as huffaz know them: «سيقول السفهاء». From the start of the opening; spaces and alifs aside («يا أيها» is «ياأيها» in the text).
+            var qk = Key(q);
+            if (qk.Length >= 3)
+                foreach (var r in RubList.Where(r => Key(FihrisText.Fold(r.Opening.EndsWith(" …", StringComparison.Ordinal) ? r.Opening.Substring(0, r.Opening.Length - 2) : r.Opening)).StartsWith(qk, StringComparison.Ordinal)).Take(8))
+                    o.Add(new Place { Kind = "rub", N = r.N, Title = (r.Q == 1 ? "الحزب" : QuarterName(r)) + " " + FihrisText.Ar(r.Hizb) + " · الجزء " + FihrisText.Ar(r.Juz), Sub = Opening(r) + " · الصفحة " + FihrisText.Ar(r.Page), Page = r.Page, Ayah = r.Ayah });
             return o;
+        }
+
+        static string Key(string t)
+        {
+            var b = new StringBuilder();
+            foreach (var c in t) if (c != ' ' && c != '\t' && c != '\n' && c != '\r' && c != '\u00A0' && c != 'ا') b.Append(c);
+            return b.ToString();
         }
 
         /// <summary>The page an ayah is on ("2:255" → 42).</summary>
